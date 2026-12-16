@@ -22,8 +22,10 @@ the user.
   git operations (commit, push, checkout, reset), no code edits. Read-only
   git commands (diff, log, status, branch, ls-files) are expected.
 - **Discover conventions from the project.** Do not impose external standards.
-  Use the reviewer-profile cache when valid. Skip `AGENTS.md` / `CLAUDE.md`
-  if already in this session.
+  The one fixed baseline is `../smell-baseline.md`: judgement calls only,
+  and any documented project standard overrides it. Use the
+  reviewer-profile cache when valid. Skip `AGENTS.md` / `CLAUDE.md` if
+  already in this session.
 - **Review uncommitted work only.** Default scope is uncommitted changes.
   Exclude files that are clearly unrelated workspace artifacts. When in
   doubt, include the file.
@@ -93,16 +95,18 @@ Warn if `.artifacts/` is not gitignored.
 ### Step 4: Discover Project Context
 
 **Cache:** If `.artifacts/code-review/_reviewer-profile.md` exists and
-`.artifacts/code-review/.meta.json` `skill_version` is `0.4.0` and
-hashes/mtimes for `AGENTS.md`/`CLAUDE.md`, `CONTRIBUTING.md`, Makefile
-(or equivalent), and CI workflow filenames still match, copy the cache
+`.artifacts/code-review/.meta.json` `skill_version` is `0.8.0` and
+hashes/mtimes for `AGENTS.md`/`CLAUDE.md`, `CONTRIBUTING.md`,
+`CODING_STANDARDS.md`, Makefile (or equivalent), and CI workflow
+filenames still match, copy the cache
 into `{branch}/00-reviewer-profile.md` and skip convention Reads.
-Missing `skill_version` (pre-0.4.0 caches) is a miss.
+Missing `skill_version` or any other value is a miss.
 
 **Miss:** One discovery pass. Skip `AGENTS.md`/`CLAUDE.md` if already in
 this session — copy applicable conventions into the profile from session
 context; do not re-Read those files. Read whichever of these exist:
-linting configs (e.g. `.eslintrc`, `.golangci.yml`, `pyproject.toml`,
+`CODING_STANDARDS.md` (repository root or `docs/`), other style guides
+that `AGENTS.md`, `CLAUDE.md`, or `CONTRIBUTING.md` point to, linting configs (e.g. `.eslintrc`, `.golangci.yml`, `pyproject.toml`,
 `Makefile` lint targets), `CONTRIBUTING.md`, test configuration (framework,
 directory structure, patterns). Makefile/CI: filenames and one lint/test
 grep — not full workflow bodies. `git ls-files '.github/workflows/*.yml'
@@ -111,8 +115,9 @@ grep — not full workflow bodies. `git ls-files '.github/workflows/*.yml'
 `{branch}/00-reviewer-profile.md` **once**, and Write the cache files
 **once**.
 
-Extract: languages/frameworks, conventions, quality gates (lint + test
-commands), review focus areas.
+Extract: languages/frameworks, coding standards (`{file}: {rule}`),
+other conventions, quality gates (lint + test commands), review focus
+areas.
 
 `.artifacts/code-review/.meta.json` schema (write **once** on cache miss;
 compare these keys on hit; include `skill_version` so a format change
@@ -120,10 +125,11 @@ invalidates old caches):
 
 ```json
 {
-  "skill_version": "0.4.0",
+  "skill_version": "0.8.0",
   "AGENTS.md": {"mtime": "{unix}", "sha256": "{hex or empty}"},
   "CLAUDE.md": {"mtime": "{unix}", "sha256": "{hex or empty}"},
   "CONTRIBUTING.md": {"mtime": "{unix}", "sha256": "{hex or empty}"},
+  "CODING_STANDARDS.md": {"mtime": "{unix}", "sha256": "{hex or empty}"},
   "Makefile": {"mtime": "{unix}", "sha256": "{hex or empty}"},
   "ci_workflows": ["{filenames from git ls-files}"]
 }
@@ -241,6 +247,7 @@ summary.
 - the name-status / stat index (not the patch)
 - `../../_shared/review-protocol.md`
 - `../../_shared/code-references.md`
+- `../smell-baseline.md`
 - `../templates/code-review.md`
 - `decision-records-001.md`
 
@@ -251,12 +258,14 @@ subagent to write findings to
 skeleton, then return.
 
 **If subagents are not available:** Read `../../_shared/review-protocol.md`,
-`../../_shared/code-references.md`,
-and `decision-records-001.md` (not `../guidelines.md`) and review
+`../../_shared/code-references.md`, `../smell-baseline.md`, and
+`decision-records-001.md` (not `../guidelines.md`) and review
 sequentially. Same hunk-Read rules.
 
-Evaluate all categories in `../../_shared/review-protocol.md` and the
-Decision records criterion. Fill in
+Evaluate all categories in `../../_shared/review-protocol.md`, the smell
+baseline, and the Decision records
+criterion. A Project conventions finding cites the standard (file and
+rule) from the profile's Coding Standards. Fill in
 the **Criteria Coverage** table in the report template for every
 criterion — `evaluated`, `not applicable` (with justification), or
 `incomplete` (with what is missing). If the user provided focus guidance,

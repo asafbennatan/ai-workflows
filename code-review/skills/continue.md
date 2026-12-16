@@ -307,6 +307,7 @@ or no content Read (untracked) in the review summary.
 - the name-status / stat index (not the patch)
 - `../../_shared/review-protocol.md`
 - `../../_shared/code-references.md`
+- `../smell-baseline.md`
 - `../templates/code-review.md`
 - `decision-records-{NNN}.md`
 - the **latest** `code-review-{NNN}.md`
@@ -316,14 +317,15 @@ or no content Read (untracked) in the review summary.
 Store any new agent ID in the metadata.
 
 **If subagents are not available:** Read `../../_shared/review-protocol.md`,
-`../../_shared/code-references.md`,
-and `decision-records-{NNN}.md` (not `../guidelines.md`) and review
+`../../_shared/code-references.md`, `../smell-baseline.md`, and
+`decision-records-{NNN}.md` (not `../guidelines.md`) and review
 sequentially. Same hunk-Read rules.
 Evaluate the code as if you did not write it.
 
 The reviewer should evaluate all categories in
-`../../_shared/review-protocol.md` and the
-Decision records criterion, fill in the **Criteria Coverage**
+`../../_shared/review-protocol.md`, the smell baseline, and the
+Decision records criterion, fill in the
+**Criteria Coverage**
 table in the report template for every criterion, and additionally:
 
 - Verify that accepted findings were addressed correctly

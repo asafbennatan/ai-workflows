@@ -60,11 +60,14 @@ No external services (Jira, GitHub CLI) are required. The workflow operates enti
 
 ### Project Discovery
 
-On first run, the workflow reads the project's AGENTS.md, CLAUDE.md, CONTRIBUTING.md, linting configs, and CI workflow filenames to build a reviewer profile. The profile is cached at `.artifacts/code-review/` (not under `{branch}/`) so it survives review cleanup. `.meta.json` includes `skill_version`; a mismatch is a cache miss. The reviewer sees an index and hunk slices, not a dump. If more than 20 files need hunk Reads, remaining files get `--stat` coverage only; those paths are listed in the change summary. No manual initialization needed.
+On first run, the workflow reads the project's AGENTS.md, CLAUDE.md, CONTRIBUTING.md, CODING_STANDARDS.md, linting configs, and CI workflow filenames to build a reviewer profile. The profile lists each documented coding standard as `{file}: {rule}`, so a conventions finding can cite the rule it breaks. The profile is cached at `.artifacts/code-review/` (not under `{branch}/`) so it survives review cleanup. `.meta.json` includes `skill_version`; a mismatch is a cache miss. The reviewer sees an index and hunk slices, not a dump. If more than 20 files need hunk Reads, remaining files get `--stat` coverage only; those paths are listed in the change summary. No manual initialization needed.
 
-### Decision Records
+### Standards and Decision Records
 
-The workflow runs `_shared/scripts/adr.py applies` on the changed paths. When architecture decision records in `docs/adr/` govern those paths, the reviewer checks the change against them: a contradiction is a blocking HIGH finding, and a new decision worth recording is a MEDIUM suggestion to run `adr capture`. When no ADR governs the paths, the reviewer still reports an unrecorded decision; in a repository without `docs/adr/` it reports at most one, as the first ADR candidate. No Jira or design document is read.
+Besides the shared review protocol, the reviewer checks two things borrowed from Matt Pocock's two-axis review:
+
+- **Smell baseline** (`smell-baseline.md`): twelve code smells from Fowler's *Refactoring*, reported only as "Possible {smell}" judgement calls (LOW or MEDIUM). A documented project standard always overrides them.
+- **Decision records**: the workflow runs `_shared/scripts/adr.py applies` on the changed paths. When architecture decision records in `docs/adr/` govern those paths, the reviewer checks the change against them: a contradiction is a blocking HIGH finding, and a new decision worth recording is a MEDIUM suggestion to run `/adr capture`. When no ADR governs the paths, the reviewer still reports an unrecorded decision; in a repository without `docs/adr/` it reports at most one, as the first ADR candidate. No Jira or design document is read.
 
 ### The Decision Table
 
@@ -152,6 +155,7 @@ In unattended mode:
 code-review/
   SKILL.md                     # Workflow entry point
   guidelines.md                # Behavioral rules and guardrails
+  smell-baseline.md            # Fixed code-smell baseline (judgement calls)
   README.md                    # This file
   skills/
     controller.md              # Phase dispatcher and transitions
