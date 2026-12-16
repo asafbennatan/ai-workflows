@@ -264,6 +264,10 @@ changed this round only if its key is new or its `hash` / `status` /
 `from` differs — being listed again in `git diff HEAD --name-status` is
 not enough.
 
+Refresh the decision records for the full current index into
+`{branch}/decision-records-{NNN}.md` (this round's number), with the same
+command as start's Decision records step.
+
 Build a short **already decided** list from **every**
 `decisions-*.json` in the branch artifact directory, not only the latest
 round. Compact entries: `id`, accept/reject. `id` is
@@ -304,19 +308,22 @@ or no content Read (untracked) in the review summary.
 - `../../_shared/review-protocol.md`
 - `../../_shared/code-references.md`
 - `../templates/code-review.md`
+- `decision-records-{NNN}.md`
 - the **latest** `code-review-{NNN}.md`
 - the **latest** `review-response-{NNN}.md`
 - the **already decided** list
 
 Store any new agent ID in the metadata.
 
-**If subagents are not available:** Read `../../_shared/review-protocol.md`
-and `../../_shared/code-references.md` (not `../guidelines.md`) and review
+**If subagents are not available:** Read `../../_shared/review-protocol.md`,
+`../../_shared/code-references.md`,
+and `decision-records-{NNN}.md` (not `../guidelines.md`) and review
 sequentially. Same hunk-Read rules.
 Evaluate the code as if you did not write it.
 
 The reviewer should evaluate all categories in
-`../../_shared/review-protocol.md`, fill in the **Criteria Coverage**
+`../../_shared/review-protocol.md` and the
+Decision records criterion, fill in the **Criteria Coverage**
 table in the report template for every criterion, and additionally:
 
 - Verify that accepted findings were addressed correctly

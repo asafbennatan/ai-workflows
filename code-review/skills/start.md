@@ -193,6 +193,26 @@ re-review). Hash source depends on `--name-status`:
 }
 ```
 
+**Decision records.** Load the ADRs that govern the included paths
+(tracked and untracked) with the shared script, resolving
+`../../_shared/scripts/adr.py` relative to this file:
+
+```bash
+printf '%s\n' {included paths} \
+  | python3 {adr-script} applies --rules conformance --paths-file - \
+  > .artifacts/code-review/{branch}/decision-records-001.md
+grep -cE '^(## ADR-|Unscoped ADRs)' \
+  .artifacts/code-review/{branch}/decision-records-001.md || true
+```
+
+If the `adr.py` command fails, stop and report the error. The file holds
+the Conformance Review rules, then the digest. This workflow reads no
+Jira and no design: the digest is its only decision context. When the
+count is 0, the digest lists no ADR, but the Decision records criterion
+still applies: the reviewer loads the file and checks only for an
+undocumented decision (in a repository without `docs/adr/`, at most one
+"First ADR candidate").
+
 ### Step 6: Obtain the Code Review
 
 Review with a fresh perspective, independent of the implementor.
@@ -222,6 +242,7 @@ summary.
 - `../../_shared/review-protocol.md`
 - `../../_shared/code-references.md`
 - `../templates/code-review.md`
+- `decision-records-001.md`
 
 Do **not** pass `AGENTS.md`, `../guidelines.md`, or raw `git diff HEAD`.
 Parent Reads `../templates/code-review.md` **once**. Instruct the
@@ -229,11 +250,13 @@ subagent to write findings to
 `.artifacts/code-review/{branch}/code-review-001.md` using that
 skeleton, then return.
 
-**If subagents are not available:** Read `../../_shared/review-protocol.md`
-and `../../_shared/code-references.md` (not `../guidelines.md`) and review
+**If subagents are not available:** Read `../../_shared/review-protocol.md`,
+`../../_shared/code-references.md`,
+and `decision-records-001.md` (not `../guidelines.md`) and review
 sequentially. Same hunk-Read rules.
 
-Evaluate all categories in `../../_shared/review-protocol.md` and fill in
+Evaluate all categories in `../../_shared/review-protocol.md` and the
+Decision records criterion. Fill in
 the **Criteria Coverage** table in the report template for every
 criterion — `evaluated`, `not applicable` (with justification), or
 `incomplete` (with what is missing). If the user provided focus guidance,

@@ -15,6 +15,7 @@
 | Naming and clarity | {evaluated &#124; not applicable &#124; incomplete} | {brief note} |
 | Test coverage | {evaluated &#124; not applicable &#124; incomplete} | {brief note} |
 | Project conventions | {evaluated &#124; not applicable &#124; incomplete} | {brief note} |
+| Decision records | {evaluated &#124; incomplete} | {ADRs checked, or "no ADRs apply; undocumented decisions only"} |
 
 ## Findings
 
@@ -26,7 +27,8 @@ Repeat the following block for each finding, incrementing
 - **Location:** [{line}, {start}-{end}, or function name]({artifact-relative file path}#L{start}-L{end})
 - **Severity:** {CRITICAL | HIGH | MEDIUM | LOW}
 - **Category:** {Correctness | Error handling | Security | Design |
-  Performance | Naming and clarity | Test coverage | Project conventions}
+  Performance | Naming and clarity | Test coverage | Project conventions |
+  Decision records}
 - **Issue:** {what the problem is}
 - **Evidence:** {what in the code, tests, or requirements substantiates
   the claim — for blockers: the concrete problem scenario or violated

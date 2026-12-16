@@ -35,6 +35,7 @@ Code changes happen directly in the working tree during `/continue`.
 |----------|------|------------|
 | Reviewer profile | `00-reviewer-profile.md` | `/start` |
 | Change summary | `01-change-summary.md` | `/start` |
+| Decision records (round N) | `decision-records-{NNN}.md` | `/start`, `/continue` |
 | Review metadata | `review-metadata.json` | `/start`, `/continue` |
 | Review (round N) | `code-review-{NNN}.md` | `/start`, `/continue` |
 | Response (round N) | `review-response-{NNN}.md` | `/continue` |
