@@ -7,6 +7,7 @@ This file provides guidance to AI coding assistants when working with this repos
 This repository contains reusable AI coding workflows and focused skills that can be installed globally or per-project in any environment (Cursor, Claude Code, Gemini, Codex). Each package is a self-contained directory with structured markdown files that AI agents can read and execute.
 
 **Current simple skills:**
+- **adr** — Architecture decision records in the code repository: record a merged design's decisions, capture decisions during implementation
 - **docs-handoff** — Post-delivery documentation handoff for a single [DOCS] Jira issue with evidence gathering and enrichment
 - **gh-stack** — Manages stacked PRs with gh-stack (creation, viewing, editing, push, submit, sync, rebase, merge, checkout)
 - **report-bug** — Configurable, evidence-based Jira Bug reporting with explicit confirmation
@@ -86,9 +87,11 @@ _shared/
   provenance-schema.md            # Provenance contract for planning docs (footer + session log)
   content-rules.md                # Shared generated-content rules for all workflows
   code-references.md              # Shared clickable code-reference format for artifacts and published output
+  decision-records.md             # ADR contract: format, recording bar, lifecycle, authority, consumer and review rules
   review-protocol.md              # Shared code review criteria, finding format, severity definitions
   sizing-rubric.md                # Shared sizing definitions (T-shirt sizes, heuristics, team effort guidance)
   scripts/
+    adr.py                        # Deterministic ADR operations (next-id, new, index, lint, applies)
     provenance.py                 # Capture/render CLI (used by prd, design, and ux-design provenance recipes)
     pr-comments.py                # Deterministic PR comment operations (fetch, reply, log)
     publish.py                    # Deterministic publish operations (push, PR/MR, metadata)
@@ -127,6 +130,7 @@ Critical for symlink resolution:
 5. **Artifact persistence**: Significant workflow outputs are saved to `.artifacts/{workflow-name}/{context}/`; simple skills persist artifacts only when their contract explicitly requires it
 6. **Read-only reviews**: skill-reviewer never modifies target skill files during review
 7. **Artifact isolation**: `.artifacts/{workflow-name}/` is each workflow's private state. Other workflows must never read from or write to another workflow's artifact directory. The shared interfaces between workflows are: Jira (canonical source for issue data), published docs repo files (PRDs, designs, testplans), and workspace-level config at `.artifacts/config.json`
+8. **Decision records**: This repository's ADRs live in `docs/adr/`. Before changing files, load the ones that apply (`python3 _shared/scripts/adr.py applies --rules reading --paths {files}`), follow them, and flag any conflict instead of overriding it. Record new decisions with the `adr` skill; see `_shared/decision-records.md`
 
 ## Package Versioning
 
@@ -260,9 +264,11 @@ ai-workflows/
 ├── _shared/                   # Cross-cutting shared resources
 │   ├── provenance-schema.md   # Planning-doc provenance contract (footer + session log)
 │   ├── content-rules.md       # Shared generated-content rules for all workflows
+│   ├── decision-records.md    # ADR contract shared by the adr skill and its consumers
 │   ├── review-protocol.md     # Shared code review criteria and finding format
 │   ├── sizing-rubric.md       # Shared sizing definitions and heuristics
 │   ├── scripts/
+│   │   ├── adr.py             # Deterministic ADR operations (next-id, new, index, lint, applies)
 │   │   ├── provenance.py      # Capture/render CLI for prd/design/ux-design provenance
 │   │   ├── pr-comments.py     # Deterministic PR comment operations (fetch, reply, log)
 │   │   ├── publish.py         # Deterministic publish operations (push, PR/MR, metadata)
@@ -298,6 +304,9 @@ ai-workflows/
 ├── triage/
 ├── ui-design/
 ├── skills/                    # Focused skills (auto-discovered via SKILL.md)
+│   ├── adr/
+│   │   ├── SKILL.md
+│   │   └── references/
 │   ├── docs-handoff/
 │   │   ├── SKILL.md
 │   │   ├── references/
@@ -311,6 +320,7 @@ ai-workflows/
 │       ├── scripts/
 │       └── templates/
 ├── ux-design/
+├── docs/adr/                  # This repository's own architecture decision records
 ├── install.sh                 # Installer with auto-discovery
 ├── uninstall.sh              # Removal script
 ├── AGENTS.md                 # AI assistant guidance (this file)
