@@ -56,6 +56,9 @@ Before writing, create a mental map:
   If research produced a comparison matrix, use it as the starting point for
   the Alternatives Considered section.
 - Where are the remaining unknowns (sections that will need open questions)?
+- Which decisions would a future engineer ask "why" about? Each becomes a
+  §10 Decisions entry. Which ADRs listed under Decision Records in
+  `01-context.md` govern the affected areas?
 - Use the PRD's requirements, any architectural context from `/ingest`, and
   any research findings from `/research` as the starting point for §4.1 Architecture.
 
@@ -162,7 +165,8 @@ source material and design document:
 4. **Context incorporation:** Re-read `01-context.md`. Confirm that
    codebase patterns and constraints identified during ingestion are
    reflected in the design (followed or explicitly overridden with
-   rationale).
+   rationale). Every ADR listed under Decision Records is either followed
+   or superseded explicitly by a §10 entry (`Supersedes ADR-{NNNN}`).
 
    **4a. Research incorporation:** If `02-research.md` exists, re-read it.
    Confirm the recommended approach is reflected in the design. Confirm
@@ -198,6 +202,7 @@ Before presenting the design document, verify:
 - [ ] API changes include validation rules and concrete examples where helpful
 - [ ] Data model changes show field names, types, and constraints
 - [ ] Alternatives Considered includes at least one alternative for each non-trivial decision
+- [ ] §10 Decisions lists each decision a future engineer would question, one line each with section refs and no duplicated rationale; DD numbers follow the IC stability rules; any decision that contradicts a loaded ADR says `Supersedes ADR-{NNNN}`
 - [ ] Open Questions use numbered subsections, are clearly stated, include Owner and Impact fields, and are limited to design scope (no process-level actions)
 - [ ] No narration of editorial history — decisions are stated in final form, not as changes from a prior position
 - [ ] No vague language ("appropriate", "efficient", "standard" without specifics)

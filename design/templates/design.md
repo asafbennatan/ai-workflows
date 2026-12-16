@@ -138,3 +138,12 @@ entry removed.
 
 - **Owner:** {person or team who should answer}
 - **Impact:** {which section or decision this answer affects}
+
+# 10. Decisions
+
+{One line per design decision a future engineer would ask "why" about.
+The reasoning stays in the sections cited. After this design merges, the
+adr skill records qualifying entries as ADRs in the code repository.
+DD numbers are immutable: never renumber or reuse; retire removed ones.}
+
+- **DD-1** — {the decision, stated as a present-tense fact}. ({§4.x, §6})

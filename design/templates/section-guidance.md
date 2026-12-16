@@ -145,3 +145,12 @@ This is the core section. All subsections (4.1–4.8) are required. If a subsect
 - **Transient by design.** When an open question is resolved during PR review (`/respond`), the answer is incorporated into the appropriate section of the design document (e.g., an architecture decision updates §4.1, a security constraint updates §4.5) and the entry is removed from this section. By the time the design PR is approved, this section should be empty and removed.
 - **Design scope only.** This section contains technical design questions and risks. Process-level actions (e.g., "update Jira ticket text," "schedule a meeting to discuss") belong in the PR description or review discussion, not in the design document.
 - This section is **optional**. If no open questions remain after drafting, omit it entirely.
+
+### 10. Decisions
+
+- **Enumerate, don't argue.** One line per decision: `- **DD-{N}** — {decision as a present-tense fact}. ({§ refs})`. The refs point to where the reasoning lives — the §4.x subsection, and §6 when alternatives were rejected. No rationale, alternatives, or consequences here.
+- **What belongs.** Choices a future engineer would question: architectural shape, integration patterns, storage and consistency, failure semantics, ownership and boundaries, technology with lock-in, and deliberate deviations from the obvious path. Leave out restated requirements, naming, and choices that had no real alternative.
+- **Do not pick ADRs.** List every such decision. After the design merges, `adr from-design` (run in the code repository) decides which entries become ADRs.
+- **Respect existing ADRs.** When a decision contradicts an ADR listed under Decision Records in the ingest context, end its line with `Supersedes ADR-{NNNN}: {reason}` and argue the change in the cited section. Never contradict an ADR silently.
+- **Stable numbers.** DD numbers follow the IC rules: immutable once assigned, never reused, removed entries are deleted and their numbers retired, and new entries take the next unused number. `DD-{N}` is distinct from `D{N}`, which identifies locked decisions from PRD clarification.
+- **Keep it current.** When `/revise` or `/respond` changes a decision, update its line in place. When the design makes no decision a future reader would question, write: "No design decisions beyond following existing patterns."

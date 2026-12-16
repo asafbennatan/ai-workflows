@@ -145,6 +145,7 @@ The design document template (`templates/design.md`) follows the team's establis
 7. Observability and Monitoring
 8. Impact and Compatibility
 9. Open Questions
+10. Decisions — one line per decision with section refs; the `adr` skill turns qualifying entries into ADRs in the code repository after the design merges
 
 Section-level guidance for the AI is in `templates/section-guidance.md`.
 
