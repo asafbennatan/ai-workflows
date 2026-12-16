@@ -11,5 +11,6 @@ record supersedes it and the old file is deleted; git history keeps it.
 | --- | --- | --- | --- | --- |
 | [0001](0001-decision-records-live-in-the-code-repository.md) | Decision records live in the code repository and only the adr skill writes them | `_shared/decision-records.md`, `skills/adr/**`, `design/skills/**`, `design/templates/**` | — | — |
 | [0002](0002-adrs-have-no-status-field-and-a-superseded-adr.md) | ADRs have no status field and a superseded ADR is deleted | `_shared/decision-records.md`, `_shared/scripts/adr.py`, `skills/adr/**` | — | — |
+| [0003](0003-adr-conformance-is-checked-at-validate-not.md) | ADR conformance is checked at validate, not in the shared review protocol | `_shared/review-protocol.md`, `_shared/recipes/self-review-gate.md`, `implement/skills/validate.md`, `ui-implement/skills/validate.md` | — | — |
 
 <!-- adr-index:end -->

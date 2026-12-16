@@ -45,6 +45,35 @@ The user's feedback may target:
 - Task splitting ("Task 3 is too large, split it")
 - Task combining ("Tasks 2 and 3 can be a single commit")
 
+**ADR conflicts (from `/plan`):** An `**ADR conflict:**` entry under
+Open Questions blocks `/code`. Resolve it with the user:
+- **Conform** — change the affected tasks to follow the ADR, record a
+  Locked Decision citing it, and remove the entry.
+- **Supersede** — record the new decision as an ADR that supersedes the
+  old one (see Recording an ADR). Then record a Locked Decision citing
+  the new ADR and remove the entry.
+
+**Decisions needed (from `/plan`):** A `**Decision needed:**` entry under
+Open Questions blocks `/code`. Ask the user to pick an option, offering
+the recommended one as the default. If the user wants the choice
+challenged first, suggest `/adr capture --grill`: it interviews the user
+and ends by writing the ADR, so use that ADR instead of drafting one.
+Otherwise record the chosen option as an ADR (see Recording an ADR).
+Then change the affected tasks to the chosen option, record a Locked
+Decision citing the new ADR, and remove the entry. If the user decides
+the choice needs no ADR, record it as a Locked Decision marked
+`user decision` and remove the entry.
+
+**Recording an ADR:** Read and follow the Write section of
+`${HOME}/.ai-workflows/skills/adr/references/capture.md` (in a checkout
+of this repository: `../../skills/adr/references/capture.md`, relative
+to this file). Draft
+from the plan entry and the user's choice; `source` is the story key and
+`applies-to` covers the paths the decision binds, including the paths
+the affected tasks touch. Show the draft and write nothing until the
+user confirms. The ADR file belongs in this story's branch. Keep the
+plan entry until the file exists.
+
 **Test strategy changes:**
 - Additional test coverage ("Add tests for the error state rendering")
 - Different test approach ("Mock the API hook instead of the fetch call")

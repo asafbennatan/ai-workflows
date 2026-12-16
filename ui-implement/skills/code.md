@@ -148,6 +148,9 @@ git log --oneline -5
 
 ### Step 3: Execute Tasks
 
+Before starting any task, check `02-plan.md` for an `**ADR conflict:**`
+or `**Decision needed:**` entry under Open Questions. If found, stop and recommend `/revise`.
+
 For each task in the plan, follow this cycle. **The ordering is
 intentional and must be followed: tests before implementation, one behavior
 at a time.** Write one unit test, run it and see it fail for the right reason

@@ -34,6 +34,10 @@
 
 ## Design Context
 
+### Decision Records
+
+{The `adr.py applies` digest: ADR number, title, why it loaded, and its body. ADRs outrank the design. Then "No ADRs recorded from the {feature-key} design yet." when that applies. If none: "No decision records apply." or "No decision records directory."}
+
 ### Relevant Design Sections
 
 {2–5 locked bullets per cited section for this story (identity/key, where a check runs, write vs read target, failure/CAS, timeout/limit, out of scope). Refs like [Design: §4.1]. Not a paraphrase of the chapter.}

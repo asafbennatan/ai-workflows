@@ -55,6 +55,7 @@ the source repo:
 | Red-green evidence | `red-green.md` | `/code`, `/validate`, `/respond` |
 | Test report | `03-test-report.md` | `/code` |
 | Implementation report | `04-impl-report.md` | `/code` |
+| Decision records digest | `decision-records.md` | `/validate` |
 | Validation report | `05-validation-report.md` | `/validate` |
 | PR description | `06-pr-description.md` | `/publish` |
 | Publish metadata | `publish-metadata.json` | `/publish` |

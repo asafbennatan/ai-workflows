@@ -21,6 +21,7 @@ is the user's review checkpoint before any code is written.
 
 - **Do not invent requirements.** Every component, hook, and route must trace to the UX handoff, design document, PRD, or direct user instruction.
 - **Follow existing patterns.** The codebase context from `/ingest` shows how components are structured, how state is managed, and how data is fetched. Match those patterns.
+- **Respect decision records.** Follow the ADRs under Decision Records in `01-context.md`. When the UX handoff, the design, or the only workable approach contradicts one, say so in the relevant section ("Contradicts ADR-{NNNN} ({title}) because …") and raise it with the user; never override an ADR silently. Superseding an ADR happens in the code repository with `/adr capture`.
 - **Be specific.** Name the files, components, hooks, types, and routes. A plan that says "add a component" without specifying its name, props, and location is too vague.
 - **No scope reduction.** Don't simplify acceptance criteria or defer parts to "later." If something won't fit, flag it explicitly and propose a split.
 - **Explain every new abstraction.** If you introduce a new hook, component wrapper, or state slice, explain why the existing patterns don't suffice.
@@ -508,6 +509,7 @@ Before presenting the UI design document, verify:
 - [ ] No vague language ("appropriate", "standard", "as needed" without specifics)
 - [ ] No scope reduction language ("v2", "simplified", "placeholder", "future enhancement")
 - [ ] Source markers trace decisions to UX handoff, design document, PRD, or codebase
+- [ ] Every ADR under Decision Records is followed, or the conflict is stated explicitly
 - [ ] File paths are specific and follow the project's directory conventions
 - [ ] No `[Assumption: ...]` markers remain
 - [ ] The document is concise — no redundant sections or unnecessary repetition

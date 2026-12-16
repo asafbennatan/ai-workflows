@@ -49,6 +49,10 @@ user.
   `## Pending Scope Decision` (material drift found before or during the
   review gate), recommend `/revise` — the user can invoke it with existing
   `01-context.md` and `02-plan.md`, without a completed validation report.
+  If the review flagged a Decision records deviation, recommend conforming
+  (fix, then `/validate`) or superseding the ADR with `/adr capture` (then
+  `/validate`). If it reported an undocumented decision, mention
+  `/adr capture` before `/publish`; it is optional.
 - **publish:** Recommend `/respond` when review comments arrive; otherwise the
   workflow is complete for now.
 - **respond:** Recommend `/validate` after code changes, another `/respond`

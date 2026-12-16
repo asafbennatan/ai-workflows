@@ -378,8 +378,9 @@ Record components as path + signature + test path. `/plan` opens cited files.
 
 - **Design:** For each cited section, 2–5 binding bullets for *this* story (identity/key, where a check runs, write vs read target, failure/CAS, timeout/limit, explicit out of scope). One `[Design: §x.y]` each. Not a restatement of the chapter.
 - **PRD:** One clause per FR/NFR ID from the story or from slices already Read. Do not Read whole `prd.md`.
+- **Decision records:** Resolve `../../_shared/scripts/adr.py` (relative to this file) to an absolute path, as for the Jira script, and run it **once** with the affected component paths: `python3 {adr-script} applies --rules reading --paths {component paths} --source {feature-key}`. The output starts with the rules for reading ADRs: follow them; do not open the contract file. This call does not count toward the Grep or Read budgets. Copy the ADR entries under "Decision records that apply" into Decision Records. If a design was loaded and no listed ADR's source contains the feature key, note that the design's decisions are not recorded as ADRs yet. ADRs outrank the design; where an ADR and a design bullet disagree, record both and add the conflict to Open questions.
 - **Cite what `/plan` would not guess** (path + one line; extra grep hits stay unread): sibling implementation in another component/language ("pattern only, do not import"); deploy/runtime surface if the story needs a tool on PATH or in an image (Containerfile/Dockerfile/packaging); neighboring unit **and** integration test paths if grep found them. List leftover `files_with_matches` hits under **Cited, not opened**.
-- **Open questions:** Fill or mark `N/A (reason)` for: inbound contract; story boundary vs dependency/successor; spec vs AC conflict (record both, do not pick); named knob missing in code; placement (existing package vs new); runtime dependency not on the current deploy path; shared-state predicate (CAS/lock/idempotency) if the story mutates shared records. Concrete question or N/A. No vague "how should errors work?"
+- **Open questions:** Fill or mark `N/A (reason)` for: inbound contract; story boundary vs dependency/successor; spec vs AC conflict (record both, do not pick); named knob missing in code; placement (existing package vs new); runtime dependency not on the current deploy path; shared-state predicate (CAS/lock/idempotency) if the story mutates shared records; technical choice the design leaves open that later work must keep (cost added to a shared request path, owner of a check or resource, transaction or retry boundary). Concrete question or N/A. No vague "how should errors work?"
 
 ### Step 7: Compile Context
 
@@ -408,6 +409,7 @@ If `02-plan.md` or later artifacts exist, list them. Wait for confirmation. If c
 8–12 lines. Do not paste `01-context.md`. Point at the file. Include:
 - Story scope and key ACs
 - Design/PRD loaded (or missing)
+- Decision records loaded, and whether the design's decisions are not recorded as ADRs yet (point the user to `/adr from-design {feature-key}`, run in this repository; not a blocker)
 - Dependency warnings
 - Affected components
 - Validation cache hit/miss and profile summary
