@@ -21,6 +21,7 @@ review checkpoint before any code is written.
 
 - **Every task must trace to an acceptance criterion.** If a task doesn't serve an AC, it's scope creep.
 - **Follow existing patterns.** The codebase context from `/ingest` shows how things are done in this project. Match those patterns.
+- **Respect decision records.** The ADRs under Decision Records in `01-context.md` bind the plan. Never plan an approach that contradicts one; list the conflict instead.
 - **Be specific.** Name the files, components, hooks, types, and modules. A plan that says "add a component" without specifying where is too vague.
 - **Tests are part of the plan, not an afterthought.** The unit test strategy is designed alongside the implementation. Integration/e2e test stubs are planned as a final post-task step.
 - **No scope reduction.** Don't simplify acceptance criteria or defer parts to "later."
@@ -49,6 +50,7 @@ Then open **citations only** from `01-context.md` (ingest is an index; this is w
    - **Already specified:** citations (or an unambiguous AC) define the component, hook, or behavior → **Locked decision**.
    - **Implementer default:** unspecified but `/code` needs a choice (component name, prop name, default state value, error message text). Lock a default that matches cited neighboring code; note it is a default `/revise` may change. Do not leave it open.
    - **Product fork:** spec vs AC, or two product-legal behaviors. Keep under **Open Questions**. Follow AC in the tasks until the user picks. Do not silently lock the design side.
+   - **ADR conflict:** an AC, a design bullet, or the only workable approach contradicts an ADR under Decision Records. Judge an AC by its plain words: if it fits the ADR only under a reading you have to argue for ("AC-1's X is read as Y"), it contradicts the ADR. Do not reinterpret the AC or the ADR to make them agree. Keep under **Open Questions** as ``**ADR conflict:** contradicts ADR-{NNNN} ({title}) because {reason}. Options: conform ({what changes}) or supersede with `adr capture`.`` Do not plan the contradicting approach. `/code` does not start until `/revise` resolves it.
 6. Do not paste opened file bodies into `02-plan.md` (signatures and decisions only).
 
 ### Step 1a: Evaluate Test Infrastructure
@@ -146,7 +148,7 @@ Write `.artifacts/ui-implement/{issue-key}/02-plan.md` with this structure:
 
 ## Locked Decisions
 
-{Ingest gaps resolved as "already specified" or "implementer default." Each bullet: decision + one-line why (citation or "default, match {existing pattern}"). Product forks do not belong here.}
+{Ingest gaps resolved as "already specified" or "implementer default." Each bullet: decision + one-line why (citation or "default, match {existing pattern}"). Cite the ADR when a decision follows one (`follows ADR-{NNNN}`). Product forks do not belong here.}
 
 ## Interface Definitions
 
@@ -313,8 +315,8 @@ step.
 
 ## Open Questions
 
-{Product forks only — spec vs AC or two product-legal behaviors. Not
- implementer defaults. If none: "None — `/code` can proceed."}
+{Product forks — spec vs AC or two product-legal behaviors — and ADR
+ conflicts. Not implementer defaults. If none: "None — `/code` can proceed."}
 ```
 
 ### Step 5: Self-Review
@@ -333,7 +335,8 @@ Before presenting the plan, verify:
 - [ ] The plan is achievable — no tasks depend on unavailable infrastructure or unmerged code
 - [ ] If story-scoped testplan exists: every TC ID is assigned to a task or marked N/A with rationale (Test Plan Coverage set-diff is clean)
 - [ ] Every ingest open question is a locked decision (specified or implementer default) or a product fork still listed
-- [ ] Open Questions contains only product forks, not defaults `/code` could pick
+- [ ] Open Questions contains only product forks and ADR conflicts, not defaults `/code` could pick
+- [ ] No task contradicts an ADR under Decision Records unless the conflict is listed as an ADR conflict
 - [ ] Cited Reads stayed within the cap; `02-plan.md` has no pasted file bodies
 - [ ] Design system components are specified for each new UI element
 - [ ] i18n wrapping is planned for all user-visible strings (if i18n exists)

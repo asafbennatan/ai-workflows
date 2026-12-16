@@ -23,6 +23,10 @@ user.
 - **validate:** Recommend `/publish` only when validation passed. When failures
   remain, recommend fixing them and rerunning `/validate`; offer `/plan` for a
   design concern or ambiguous acceptance criterion that requires re-scoping.
+  If the review flagged a Decision records deviation, recommend conforming
+  (fix, then `/validate`) or superseding the ADR with `adr capture` (then
+  `/validate`). If it reported an undocumented decision, mention
+  `adr capture` before `/publish`; it is optional.
 - **publish:** Recommend `/respond` when review comments arrive; otherwise the
   workflow is complete for now.
 - **respond:** Recommend `/validate` after code changes, another `/respond`

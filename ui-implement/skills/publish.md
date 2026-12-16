@@ -210,6 +210,10 @@ In either case, save the result to
 ### Changes
 {Bulleted list of key changes, organized by component.}
 
+### Decision Records
+{Only when the branch adds or deletes files under `docs/adr/`: each ADR
+ added, with the ADR it supersedes. Omit this section otherwise.}
+
 ### New Components
 {List of new components/hooks added, with brief description.}
 

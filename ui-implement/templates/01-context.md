@@ -34,6 +34,10 @@
 
 ## Design Context
 
+### Decision Records
+
+{The `adr.py applies` digest: ADR number, title, why it loaded, and its body. ADRs outrank the UI design and the design. If none: "No decision records apply." or "No decision records directory."}
+
 ### UI Design Sections
 
 {2–5 locked bullets per cited section for this story (component tree, hook interface, state shape, route, data flow, accessibility requirement). Refs like [UI Design: §4.1]. Not a paraphrase of the chapter.}

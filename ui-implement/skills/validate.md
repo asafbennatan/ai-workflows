@@ -31,7 +31,9 @@ and repeat until everything passes.
 
 Read:
 1. `.artifacts/ui-implement/{issue-key}/01-context.md` (validation profile)
-2. `.artifacts/ui-implement/{issue-key}/02-plan.md` (what was implemented)
+2. `.artifacts/ui-implement/{issue-key}/02-plan.md` (what was implemented).
+   If it has an `**ADR conflict:**` entry under Open Questions, stop and
+   recommend `/revise` — do not run checks or write the report.
 3. `.artifacts/ui-implement/{issue-key}/04-impl-report.md` (implementation status)
 4. `.artifacts/ui-implement/{issue-key}/testplan.md` (story-scoped testplan, if exists)
 
@@ -189,6 +191,24 @@ After automated checks pass, review the story's full diff for issues
 that automated tooling does not catch. Read the Local Base from the
 `## Branch` section of `02-plan.md`, then run the self-review gate.
 
+First refresh the decision records for the files this branch changes.
+Resolve `../../_shared/scripts/adr.py` to an absolute path as in
+`/ingest`, then:
+
+```bash
+git diff --name-only {local-base}...HEAD \
+  | python3 {adr-script} applies --rules conformance --paths-file - \
+      --source {feature-key} \
+  > .artifacts/ui-implement/{issue-key}/decision-records.md
+```
+
+If the command fails, stop and report the error. The file starts with
+the Conformance Review rules, which the gate below applies. Do not
+auto-fix a Decision records **deviation**: keep it unfixed HIGH so
+the gate returns FLAG, because the user chooses between conforming and
+superseding the ADR. Record an **undocumented decision** in the
+validation report; it does not block.
+
 Read and follow `../../_shared/recipes/self-review-gate.md` with these
 parameters:
 
@@ -196,8 +216,8 @@ parameters:
 |-----------|-------|
 | DIFF_COMMAND | `git diff {local-base}...HEAD` |
 | MAX_ROUNDS | `3` |
-| CONTEXT_FILES | `.artifacts/ui-implement/{issue-key}/01-context.md`, `.artifacts/ui-implement/{issue-key}/02-plan.md` (if they exist) |
-| SUPPLEMENTARY_CRITERIA | This is the full-branch validation review — the last quality gate before PR creation. In addition to the standard protocol criteria, evaluate: (1) **Design system compliance** — are design system components used consistently? Any raw HTML where a design system equivalent exists? (2) **i18n completeness** — are all user-visible strings wrapped with the i18n mechanism? (3) **Accessibility completeness** — do all interactive elements have ARIA attributes and keyboard handlers? (4) **State completeness** — are loading, error, and empty states handled for all data-dependent components? (5) **Backward compatibility** — does the change modify public component props or hook signatures? If so, is it backward-compatible? (6) **Completeness across usage sites** — if the story introduces a pattern (permission gate, error boundary, i18n wrapping), search for similar components needing the same treatment. A pattern applied to 7 of 8 similar components is itself a bug. |
+| CONTEXT_FILES | `.artifacts/ui-implement/{issue-key}/01-context.md`, `.artifacts/ui-implement/{issue-key}/02-plan.md` (if they exist), `.artifacts/ui-implement/{issue-key}/decision-records.md` |
+| SUPPLEMENTARY_CRITERIA | This is the full-branch validation review — the last quality gate before PR creation. In addition to the standard protocol criteria, evaluate: (1) **Design system compliance** — are design system components used consistently? Any raw HTML where a design system equivalent exists? (2) **i18n completeness** — are all user-visible strings wrapped with the i18n mechanism? (3) **Accessibility completeness** — do all interactive elements have ARIA attributes and keyboard handlers? (4) **State completeness** — are loading, error, and empty states handled for all data-dependent components? (5) **Backward compatibility** — does the change modify public component props or hook signatures? If so, is it backward-compatible? (6) **Completeness across usage sites** — if the story introduces a pattern (permission gate, error boundary, i18n wrapping), search for similar components needing the same treatment. A pattern applied to 7 of 8 similar components is itself a bug. (7) **Decision records** — apply the Conformance Review rules at the top of `decision-records.md` to the ADRs listed below them and, where no ADR covers an area, to the design bullets in `01-context.md`. An ADR added in this branch supersedes the ADRs it names. Report findings under the category Decision records. |
 
 If the gate reports FLAG (unfixed CRITICAL or HIGH findings), stop and
 present the findings to the user before proceeding.

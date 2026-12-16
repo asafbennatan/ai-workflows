@@ -362,6 +362,7 @@ Record components as path + signature + test path. `/plan` opens cited files.
 - **UI design:** For each cited section, 2–5 binding bullets for *this* story (component tree, hook interface, state shape, route, data flow, accessibility requirement). One `[UI Design: §x.y]` each. Not a restatement of the chapter.
 - **Design:** For each cited section, 2–5 binding bullets for *this* story (API contract, data model). One `[Design: §x.y]` each.
 - **PRD:** One clause per FR/NFR ID from the story or from slices already Read. Do not Read whole `prd.md`.
+- **Decision records:** Resolve `../../_shared/scripts/adr.py` (relative to this file) to an absolute path, as for the Jira script, and run it **once** with the affected component paths: `python3 {adr-script} applies --rules reading --paths {component paths} --source {feature-key}`. The output starts with the rules for reading ADRs: follow them; do not open the contract file. This call does not count toward the Grep or Read budgets. Copy the ADR entries under "Decision records that apply" into Decision Records. ADRs outrank the UI design and the design; where an ADR and a design bullet disagree, record both and add the conflict to Open questions.
 - **Handoff:** If found — interaction specs, state matrix entries, component mapping items relevant to this story. One `[Handoff: §x.y]` each.
 - **API findings:** If found — resolved endpoints, mock strategies for this story. One `[API: §x.y]` each.
 - **Cite what `/plan` would not guess** (path + one line; extra grep hits stay unread): sibling implementation in another component ("pattern only, do not import"); shared hooks or utilities; neighboring unit test paths if grep found them. List leftover `files_with_matches` hits under **Cited, not opened**.
@@ -415,6 +416,7 @@ If `02-plan.md` or later artifacts exist, list them. Wait for confirmation. If c
 8–12 lines. Do not paste `01-context.md`. Point at the file. Include:
 - Story scope and key ACs
 - UI design / design / PRD loaded (or missing)
+- Decision records loaded
 - Handoff and API findings status
 - Dependency warnings
 - Affected components

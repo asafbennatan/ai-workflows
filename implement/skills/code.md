@@ -226,8 +226,9 @@ git log --oneline -5
 
 Before starting any task:
 
-1. Check `02-plan.md` for a `## Pending Scope Decision` section. If
-   found, stop and recommend `/revise`.
+1. Check `02-plan.md` for a `## Pending Scope Decision` section or an
+   `**ADR conflict:**` entry under Open Questions. If found, stop and
+   recommend `/revise`.
 
 2. **Prerequisite dependency gate.** For each dependency in the
    `01-context.md` Dependencies table with Merged = **Unknown** or

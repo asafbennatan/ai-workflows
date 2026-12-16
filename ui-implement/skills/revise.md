@@ -45,6 +45,15 @@ The user's feedback may target:
 - Task splitting ("Task 3 is too large, split it")
 - Task combining ("Tasks 2 and 3 can be a single commit")
 
+**ADR conflicts (from `/plan`):** An `**ADR conflict:**` entry under
+Open Questions blocks `/code`. Resolve it with the user:
+- **Conform** — change the affected tasks to follow the ADR, record a
+  Locked Decision citing it, and remove the entry.
+- **Supersede** — the user records the new decision with `adr capture`;
+  the new ADR file belongs in this story's branch. Then record a Locked
+  Decision citing the new ADR and remove the entry. Keep the entry until
+  the new ADR exists.
+
 **Test strategy changes:**
 - Additional test coverage ("Add tests for the error state rendering")
 - Different test approach ("Mock the API hook instead of the fetch call")

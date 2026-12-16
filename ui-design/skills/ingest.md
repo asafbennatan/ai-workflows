@@ -367,6 +367,21 @@ the areas of the codebase that the UI work will affect. Focus on two domains:
 4. **Authentication/authorization:** How are API calls authenticated? What
    RBAC patterns exist on the API side?
 
+#### 7.3: Decision Records
+
+Load the ADRs that govern the affected frontend and backend paths. The
+output starts with the rules for reading them: follow those rules; do
+not open the contract file.
+
+```bash
+python3 ${HOME}/.ai-workflows/_shared/scripts/adr.py applies --rules reading \
+  --paths {affected frontend and backend paths} --source {feature-key}
+```
+
+Copy the ADR entries under "Decision records that apply" into the
+Decision Records section of `01-context.md`. If the repository has no
+`docs/adr/`, record that and move on.
+
 Use file search (glob), content search (grep), and targeted file reading.
 If these tools are unavailable or cannot execute (e.g., no file search
 tool, MCP errors, sandbox restrictions), stop and report which tools
@@ -532,6 +547,12 @@ If this is a first invocation, write
 
 {Test framework, directory structure, naming conventions, what existing
  component tests look like, coverage expectations.}
+
+## Decision Records
+
+{The `adr.py applies` digest: ADR number, title, and its body. The UI
+ design follows these or flags a conflict explicitly. If none: "No
+ decision records apply." or "No decision records directory."}
 
 ## Backend API Context
 

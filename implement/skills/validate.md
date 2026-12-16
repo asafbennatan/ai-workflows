@@ -71,8 +71,9 @@ any required evidence is outstanding.
 
 Read:
 1. `.artifacts/implement/{issue-key}/02-plan.md` — check whether it
-   contains a `## Pending Scope Decision` section or records an unmerged
-   prerequisite dependency. If either condition holds, stop and recommend
+   contains a `## Pending Scope Decision` section, an `**ADR conflict:**`
+   entry under Open Questions, or an unmerged prerequisite dependency.
+   If any condition holds, stop and recommend
    `/revise` — do not run checks, commit fixes, or write the validation
    report.
 2. `.artifacts/implement/{issue-key}/01-context.md` (validation profile)
@@ -293,6 +294,24 @@ Scope-First Remediation Policy and stop. Recommend `/revise`. Ordinary
 in-scope correctness fixes and small cohesive supporting cleanup within
 baseline boundaries do not trigger this check.
 
+Refresh the decision records for the files this branch changes. Resolve
+`../../_shared/scripts/adr.py` to an absolute path as in `/ingest`, then:
+
+```bash
+git diff --name-only {local-base}...HEAD \
+  | python3 {adr-script} applies --rules conformance --paths-file - \
+      --source {feature-key} \
+  > .artifacts/implement/{issue-key}/decision-records.md
+```
+
+If the command fails, stop and report the error. The file starts with
+the Conformance Review rules, which the gate below applies.
+Treat a Decision records **deviation** like material scope drift: do not
+auto-fix it; keep it unfixed HIGH so the gate returns FLAG, because the
+user chooses between conforming and superseding the ADR. Record an
+**undocumented decision** in the report's Quality Review Findings; it
+does not block.
+
 Run the self-review gate. Read and follow
 `../../_shared/recipes/self-review-gate.md` with these parameters:
 
@@ -300,8 +319,8 @@ Run the self-review gate. Read and follow
 |-----------|-------|
 | DIFF_COMMAND | `git diff {local-base}...HEAD` |
 | MAX_ROUNDS | `PIPELINE_ROUNDS_REMAINING` |
-| CONTEXT_FILES | `.artifacts/implement/{issue-key}/01-context.md`, `.artifacts/implement/{issue-key}/02-plan.md` (if they exist) |
-| SUPPLEMENTARY_CRITERIA | Full-branch validation review — last quality gate before PR. Evaluate: (1) **Backward compatibility** — public APIs, error formats, configuration, wire protocols changed? Backward-compatible or is the break documented and justified? (2) **Completeness across call sites** — pattern applied in one location but needed in similar locations is a bug. (3) **Scope baseline compliance** — if `02-plan.md` has a Scope Baseline section, compare against all baseline fields (Intended Feature Changes, Known Supporting Refactoring, Affected Interfaces and Components, Expected Delivery Boundaries). Material unapproved work outside any field — including unapproved new behavior within an already-affected component — is HIGH scope drift; do not auto-fix, report unfixed so gate returns FLAG. Ordinary correctness fixes and small cohesive supporting cleanup within boundaries are not scope drift. A pending scope decision already in the plan must be resolved before publishing. |
+| CONTEXT_FILES | `.artifacts/implement/{issue-key}/01-context.md`, `.artifacts/implement/{issue-key}/02-plan.md` (if they exist), `.artifacts/implement/{issue-key}/decision-records.md` |
+| SUPPLEMENTARY_CRITERIA | Full-branch validation review — last quality gate before PR. Evaluate: (1) **Backward compatibility** — public APIs, error formats, configuration, wire protocols changed? Backward-compatible or is the break documented and justified? (2) **Completeness across call sites** — pattern applied in one location but needed in similar locations is a bug. (3) **Scope baseline compliance** — if `02-plan.md` has a Scope Baseline section, compare against all baseline fields (Intended Feature Changes, Known Supporting Refactoring, Affected Interfaces and Components, Expected Delivery Boundaries). Material unapproved work outside any field — including unapproved new behavior within an already-affected component — is HIGH scope drift; do not auto-fix, report unfixed so gate returns FLAG. Ordinary correctness fixes and small cohesive supporting cleanup within boundaries are not scope drift. A pending scope decision already in the plan must be resolved before publishing. (4) **Decision records** — apply the Conformance Review rules at the top of `decision-records.md` to the ADRs listed below them and, where no ADR covers an area, to the design bullets in `01-context.md`. An ADR added in this branch supersedes the ADRs it names. Report findings under the category Decision records. |
 
 If the gate reports FLAG, stop and present findings. For scope-drift
 FLAG findings, record a complete `## Pending Scope Decision` in

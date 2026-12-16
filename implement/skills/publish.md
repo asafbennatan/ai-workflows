@@ -390,6 +390,10 @@ If not ignored, stop — see `../guidelines.md` Safety. Then save to
 ### Changes
 {Bulleted list of key changes, organized by component.}
 
+### Decision Records
+{Only when the branch adds or deletes files under `docs/adr/`: each ADR
+ added, with the ADR it supersedes. Omit this section otherwise.}
+
 ### Testing
 - **Unit tests:** {summary of unit tests added}
 - **Integration tests:** {summary of integration tests added, or "N/A"}
