@@ -123,7 +123,7 @@ Research is in brackets because it is conditional — not every design needs it.
 - `/revise` completed (user satisfied) → recommend `/publish`, or another `/revise` round
 - `/publish` completed → recommend `/respond` when review comments arrive
 - `/respond` completed → recommend another `/respond` round, or `/sync` if approved. If `respond-handoff.json` is pending, recommend `/revise` first and do not recommend `/decompose`, `/publish`, or `/sync` until the handoff is consumed, superseded, or abandoned
-- `/sync` completed → workflow is done
+- `/sync` completed → workflow is done. Once the design PR has merged, tell the user that `/adr from-design {feature-key}`, run in the code repository, finds the design's decisions and records the ones the user confirms as ADRs. This workflow never writes ADRs itself
 
 **When to recommend `/research`:**
 

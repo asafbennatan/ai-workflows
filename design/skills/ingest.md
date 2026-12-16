@@ -156,6 +156,21 @@ codebase that will be affected. Focus on:
 6. **Build and deployment:** How is the project built and deployed? Are
    there relevant CI/CD considerations?
 
+7. **Decision records:** Load the ADRs that govern the affected
+   components. The output starts with the rules for reading them:
+   follow those rules; do not open the contract file.
+
+   ```bash
+   python3 {abs-path}/_shared/scripts/adr.py applies --rules reading \
+     --paths {affected component paths}
+   ```
+
+   Resolve the script relative to this file
+   (`../../_shared/scripts/adr.py`). Copy the ADR entries under
+   "Decision records that apply" into the Decision Records section of
+   `01-context.md`. If the repository has no `docs/adr/`, record that
+   and move on.
+
 Use file search (glob), content search (grep), and targeted file reading.
 Don't try to read everything — focus on 10–20 key files that establish
 the patterns and boundaries of change. If the last 3–5 files explored
@@ -228,6 +243,13 @@ If this is a first invocation, write
 
 {Testing frameworks, directory structure, naming conventions, coverage
  expectations.}
+
+### Decision Records
+
+{The `adr.py applies` digest for the affected components: ADR number,
+ title, and its 1–3 sentence body. The design follows these or supersedes
+ them explicitly. If none: "No decision records apply." or "No
+ decision records directory."}
 
 ## Constraints and Considerations
 
