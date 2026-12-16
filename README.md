@@ -6,6 +6,14 @@ Reusable AI coding workflows and focused skills a team member can install global
 
 ### Skills
 
+- **ADR** -- Records short architecture decision records in the code
+  repository's `docs/adr/`. Translates an approved design's Decisions list
+  into ADRs (`from-design`), captures decisions made during implementation
+  (`capture`, with an optional `--grill` interview), and lints the ADR
+  directory. Implement, ui-implement, ui-design, design, and code-review read
+  the ADRs that apply to the code they touch.
+  See [skills/adr/SKILL.md](skills/adr/SKILL.md).
+
 - **Docs Handoff** -- Post-delivery documentation handoff for a single `[DOCS]`
   Jira issue. Gathers implementation evidence from contributing stories,
   validates delivery, and produces a bounded enrichment plan with PR Remote
@@ -94,6 +102,8 @@ supporting references or scripts they need. The installer discovers both forms.
   docs-writer/
     SKILL.md, skills/, commands/
   skills/
+    adr/
+      SKILL.md, references/
     docs-handoff/
       SKILL.md, references/, scripts/
     gh-stack/
@@ -220,6 +230,7 @@ Each workflow or skill is intended for a specific project or use case:
 - **triage** -- teams that want bulk Jira triage, categorization, and HTML reports from this repo or a clone
 - **sizing** -- teams sizing Features for cycle planning using T-shirt sizes with per-team effort breakdowns
 - **skill-reviewer** -- reviewing or standardizing Cursor/agent skills and skill packs (structure, clarity, completeness)
+- **adr** -- teams that want short, durable architecture decision records in the code repository, written from designs or during implementation
 - **docs-handoff** -- post-delivery documentation handoff for [DOCS] Jira issues with evidence gathering and PR Remote Link enrichment
 - **gh-stack** -- managing stacked PRs with `gh stack` in any project using stacked branches
 - **report-bug** -- filing complete Jira bugs with consumer-configurable targets and templates while leaving Priority for triage
